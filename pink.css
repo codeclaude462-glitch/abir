@@ -1,0 +1,72 @@
+/* Abeer's pink universe. Load after style.css */
+:root { --rose:#e75a8c; --pink:#ffb3cd; --cream:#fff8f7; --burgundy:#a3305f; --green:#e59ab5; }
+html { background:#ffd6e5; }
+body::before { background:radial-gradient(circle at 50% 38%,#fff8fa,#ffd6e5 42%,#ffb3cd 78%,#ff9dbd); }
+
+/* Pink flowers */
+#lilyFill stop:nth-child(1){stop-color:#d6336c}
+#lilyFill stop:nth-child(2){stop-color:#ff7aa8}
+#lilyFill stop:nth-child(3){stop-color:#ffc2d9}
+[fill="#E8B8C0"]{fill:#ffc2d9}
+[fill="#d78a98"]{fill:#ff94bb}
+[fill="#c26a7a"]{fill:#f26d8f}
+[stroke="#A45160"]{stroke:#e0568a}
+[stroke="#702F40"]{stroke:#c2255c}
+
+/* Intro and gift box */
+#intro { padding-bottom:96px; }
+h1 { color:#c2255c; text-shadow:0 0 10px #fff,0 0 26px #fff; }
+.kicker { font-size:clamp(1.3rem,6vw,2.6rem); margin-bottom:.15em; }
+.name { font-size:clamp(2.6rem,12.5vw,7rem); }
+#intro .word span { animation-delay:calc(var(--i)*70ms + 3.6s); }
+#intro .name .word:last-child span { animation-delay:calc(var(--i)*70ms + 3.6s),6s; }
+#intro #open { animation-delay:5.3s; margin-top:1.4rem; }
+.gift { width:min(52vw,210px); animation:arrive 1s .5s cubic-bezier(.2,1.5,.4,1) both; }
+.gift svg { width:100%; overflow:visible; filter:drop-shadow(0 14px 16px rgba(214,51,108,.3)); }
+.wig,.lid { transform-box:fill-box; transform-origin:center; }
+.wig { animation:wiggle .55s 1.5s 2; }
+.lid { animation:lid 1s 2.6s ease-in forwards; }
+.glow { opacity:0; animation:fadein .6s 2.6s forwards; }
+.tw { fill:#e8a25c; animation:twinkle .7s ease-in-out infinite alternate; }
+.tease { font:italic 600 1.05rem var(--serif); letter-spacing:.12em; margin:8px 0; animation:reveal .9s 3s both; }
+body:not(.opened) :is(.confetti,.heart,.petal), body:not(.opened) #fx { opacity:0; }
+.deco { position:absolute; top:calc(14px + env(safe-area-inset-top)); left:8px; width:92px; pointer-events:none; animation:wiggle 3s infinite; }
+
+/* Buttons and replay screen */
+#open,#replay { background:linear-gradient(135deg,#ff7aa8,#e0457b); color:#fff; border:2px solid #fff; box-shadow:0 8px 24px rgba(224,69,123,.45); }
+#music[aria-pressed="true"] { background:#ffc2d9; }
+#veil { background:rgba(255,214,229,.94); color:#c2255c; }
+#veil p { text-shadow:0 0 18px #fff; }
+
+/* Pink transition */
+body.wiping::after { content:"♡"; position:fixed; inset:0; z-index:4; display:grid; place-items:center; font-size:6rem; color:#fff; pointer-events:none; background:radial-gradient(circle,#fff0f5,#ff9dbd); animation:wipe 1.8s ease both; }
+
+/* Letter */
+.paper { margin-top:26px; border-color:#ffc2d9; outline:2px dashed #b76e79; box-shadow:0 22px 50px rgba(214,51,108,.3); background:radial-gradient(#ffd1e1 1.3px,transparent 1.6px) 0 0/18px 18px,#fff3f7; }
+.stamp div { background:#ffd6e5; }
+.postmark { stroke:#b76e79; } .postmark text { fill:#b76e79; }
+.topbow { position:absolute; top:-30px; left:50%; width:110px; margin-left:-55px; pointer-events:none; }
+.bfly { position:absolute; width:42px; pointer-events:none; animation:hover 2.6s ease-in-out infinite alternate; }
+.bfly g { transform-box:fill-box; transform-origin:center; animation:flap .4s ease-in-out infinite alternate; }
+.b1 { left:8px; top:130px; } .b2 { left:16px; bottom:120px; animation-delay:-1.3s; }
+.b3 { right:22px; top:30%; } .b4 { left:20px; top:20%; animation-delay:-1s; }
+
+/* Particles */
+.heart,.love { color:#ff4f8b; }
+.spark { color:#e8955c; text-shadow:0 0 6px #fff; }
+.flower { color:#ff6fa0; }
+.confetti { background:#ff7aa8; } .confetti:nth-child(3n) { background:#d9929c; }
+.fly { width:calc(var(--s)*1.8); }
+.fly svg { display:block; width:100%; animation:flap .35s ease-in-out infinite alternate; }
+.fly.rise { animation:up var(--t) linear forwards; }
+.flower.drop { animation:fall var(--t) linear forwards; }
+.p.burst { position:fixed; z-index:60; animation:burst var(--t) cubic-bezier(.1,.7,.3,1) forwards; }
+
+@keyframes arrive { from { opacity:0; transform:translateY(-60px) scale(.4); } }
+@keyframes fadein { to { opacity:1; } }
+@keyframes wiggle { 25% { transform:rotate(-8deg) scale(1.08); } 75% { transform:rotate(8deg) scale(1.08); } }
+@keyframes lid { 30% { transform:translateY(-34px) rotate(-7deg); opacity:1; } to { transform:translate(60px,-110px) rotate(32deg); opacity:0; } }
+@keyframes flap { to { transform:scaleX(.45); } }
+@keyframes hover { to { transform:translate(8px,-12px) rotate(10deg); } }
+@keyframes wipe { from { clip-path:circle(0 at 50% 60%); } 45%,60% { clip-path:circle(150% at 50% 60%); opacity:1; } to { clip-path:circle(150% at 50% 60%); opacity:0; } }
+@keyframes burst { from { transform:translate(-50%,-50%) scale(.2); } 70% { opacity:1; } to { transform:translate(calc(var(--dx) - 50%),calc(var(--dy) - 50%)) rotate(var(--r)) scale(1.1); opacity:0; } }
