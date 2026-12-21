@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#702F40">
+  <meta name="description" content="A birthday surprise for Abeer, with love from Doaa.">
+  <title>Abeer's Birthday Surprise</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='85'>💗</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Dancing+Script:wght@600&family=Great+Vibes&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Reusable flower artwork -->
+<svg class="defs" aria-hidden="true">
+  <defs>
+    <radialGradient id="lilyFill" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="112">
+      <stop offset="0" stop-color="#702F40"/>
+      <stop offset=".24" stop-color="#c4607a"/>
+      <stop offset=".62" stop-color="#E8B8C0"/>
+      <stop offset="1" stop-color="#fff4f3"/>
+    </radialGradient>
+    <g id="petal">
+      <path d="M0 0C-16-12-40-44-29-73C-21-91-7-92 0-112C7-92 21-91 29-73C40-44 16-12 0 0Z" fill="url(#lilyFill)" stroke="#A45160" stroke-opacity=".5"/>
+      <path d="M0-8C3-40-3-68 0-102" fill="none" stroke="#A45160" stroke-opacity=".55" stroke-width="1.6"/>
+      <path d="M-7-34h.1M6-43h.1M-4-52h.1M9-29h.1M-12-46h.1" stroke="#702F40" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+    </g>
+    <g id="lily">
+      <use href="#petal" transform="rotate(60) scale(.9 1)"/>
+      <use href="#petal" transform="rotate(180) scale(.9 1)"/>
+      <use href="#petal" transform="rotate(300) scale(.9 1)"/>
+      <use href="#petal"/>
+      <use href="#petal" transform="rotate(120)"/>
+      <use href="#petal" transform="rotate(240)"/>
+      <path d="M0 0Q-22-16-30-46M0 0Q-4-30-10-60M0 0Q12-28 17-57M0 0Q26-12 41-34M0 0Q-26 2-45-15" fill="none" stroke="#8d9470" stroke-width="2.2" stroke-linecap="round"/>
+      <path d="M-34-46l8-3M-14-61l8 1M13-58l8 3M39-38l4 7M-47-19l3-7" stroke="#702F40" stroke-width="6" stroke-linecap="round"/>
+      <circle r="6" fill="#A4AA87"/>
+    </g>
+    <path id="bloom" d="M0 4C-30 0-37-30-22-40C-12-47-4-44 0-37C4-44 12-47 22-40C37-30 30 0 0 4Z"/>
+    <g id="ring">
+      <use href="#bloom"/><use href="#bloom" transform="rotate(72)"/><use href="#bloom" transform="rotate(144)"/><use href="#bloom" transform="rotate(216)"/><use href="#bloom" transform="rotate(288)"/>
+    </g>
+    <g id="rose" stroke="#A45160" stroke-width="1.3">
+      <use href="#ring" fill="#E8B8C0"/>
+      <use href="#ring" fill="#d78a98" transform="rotate(36) scale(.68)"/>
+      <use href="#ring" fill="#c26a7a" transform="scale(.42)"/>
+      <path d="M-7 1C-9-8 5-10 8-2C9 6-3 9-4 2C-5-3 2-4 3 1" fill="none" stroke="#702F40" stroke-width="1.8" stroke-linecap="round"/>
+    </g>
+    <g id="leaf">
+      <path d="M0 0C22-30 62-32 98-6C64 22 22 24 0 0Z" fill="#A4AA87"/>
+      <path d="M4 0Q48-6 88-6" fill="none" stroke="#6f7656" stroke-width="1.4"/>
+    </g>
+    <g id="cluster">
+      <use href="#leaf" transform="rotate(-6)"/>
+      <use href="#leaf" transform="rotate(96)"/>
+      <use href="#leaf" transform="rotate(46) scale(.8)"/>
+      <use href="#rose"/>
+      <use href="#rose" transform="translate(58 -6) scale(.46)"/>
+      <use href="#rose" transform="translate(-4 60) scale(.46)"/>
+    </g>
+  </defs>
+</svg>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<div id="ambient" aria-hidden="true"></div>
+<button id="music" class="btn" type="button" aria-pressed="false">♫ Music off</button>
+
+<main>
+  <section id="intro" class="screen">
+    <div class="stars"></div>
+    <div class="stars two"></div>
+    <svg class="corner bl" viewBox="-46 -46 150 150" aria-hidden="true"><use href="#cluster"/></svg>
+    <svg class="corner br" viewBox="-46 -46 150 150" aria-hidden="true"><use href="#cluster"/></svg>
+    <h1 aria-label="Happy Birthday, Abeeeer!">
+      <span class="kicker" data-split aria-hidden="true">HAPPY BIRTHDAY</span>
+      <span class="name" data-split aria-hidden="true">ABEEEER! 💗</span>
+    </h1>
+    <button id="open" class="btn" type="button">Over here... ♡</button>
+  </section>
+
+  <section id="letter" class="screen" hidden>
+    <article class="paper">
+      <svg class="corner tl" viewBox="-46 -46 150 150" aria-hidden="true"><use href="#cluster"/></svg>
+      <svg class="corner br" viewBox="-46 -46 150 150" aria-hidden="true"><use href="#cluster"/></svg>
+
+      <div class="stamp" aria-hidden="true">
+        <div><svg viewBox="-46 -46 92 92"><use href="#rose"/></svg>BIRTHDAY<br>POST ♡</div>
+      </div>
+      <svg class="postmark" viewBox="0 0 160 100" aria-hidden="true">
+        <path id="arc" d="M50 14a36 36 0 1 1-.1 0" fill="none" stroke="none"/>
+        <circle cx="50" cy="50" r="45"/><circle cx="50" cy="50" r="29"/>
+        <text><textPath href="#arc">WITH LOVE ✦ FOR ABEER ✦</textPath></text>
+        <path d="M98 38q9-7 18 0t18 0 18 0M98 50q9-7 18 0t18 0 18 0M98 62q9-7 18 0t18 0 18 0"/>
+      </svg>
+
+      <svg class="bouquet" viewBox="-205 -128 410 252" role="img" aria-label="Pink lilies and roses">
+        <use href="#leaf" transform="translate(-60 40) rotate(170) scale(1.4)"/>
+        <use href="#leaf" transform="translate(60 40) rotate(10) scale(1.4)"/>
+        <use href="#leaf" transform="translate(-40 0) rotate(212) scale(1.25)"/>
+        <use href="#leaf" transform="translate(40 0) rotate(-32) scale(1.25)"/>
+        <use href="#rose" transform="translate(-126 36) scale(.95)"/>
+        <use href="#rose" transform="translate(128 50) scale(.75)"/>
+        <use href="#lily" transform="translate(108 -30) rotate(28) scale(.55)"/>
+        <use href="#lily" transform="translate(-4 0) rotate(8) scale(1.08)"/>
+      </svg>
+
+      <h2 tabindex="-1">LOVE LETTER'S</h2>
+      <p class="subtitle">A Special Birthday Edition</p>
+      <p class="divider" aria-hidden="true">❦</p>
+
+      <div class="message">
+        <p data-words>Happy Birthday, Abeer! Wishing you a year full of joy, good health, and everything you’ve been hoping for. So grateful to have you as a friend!</p>
+        <p class="closing"><span data-words>With love,</span><span class="signature">Doaa</span></p>
+        <svg class="flourish" viewBox="0 0 220 30" aria-hidden="true"><path pathLength="1" d="M4 20C50 4 90 30 130 17S182 6 198 13c10 5 3 15-4 9-6-6 5-17 22-15"/></svg>
+      </div>
+    </article>
+    <button id="replay" class="btn" type="button">🎆 Replay fireworks</button>
+  </section>
+</main>
+
+<div id="veil">
+  <p>Happy Birthday,<br>Abeer 💗</p>
+  <small>tap anywhere to return</small>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
